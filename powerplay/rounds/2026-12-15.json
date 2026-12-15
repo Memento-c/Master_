@@ -1,0 +1,190 @@
+{
+ "_comment": "Powerplay Tue 15 Dec 2026 (NHL). Odds and public % from the Svenska Spel coupon at 20:08. Form = points in last 10 games divided by 2. Injuries 0-3 from covers.com / team previews, same day.",
+ "_played": [
+  {
+   "rows": 144,
+   "stake_per_row_kr": 1,
+   "gamble": 0.35,
+   "signs": [
+    "2",
+    "1",
+    "12",
+    "12",
+    "12",
+    "1X2",
+    "1X2",
+    "12"
+   ]
+  },
+  {
+   "rows": 32,
+   "stake_per_row_kr": 2,
+   "gamble": 0.8,
+   "signs": [
+    "2",
+    "1",
+    "12",
+    "12",
+    "12",
+    "12",
+    "12",
+    "2"
+   ]
+  }
+ ],
+ "matches": [
+  {
+   "home": "Columbus Blue Jackets",
+   "away": "Carolina Hurricanes",
+   "odds": {
+    "1": 4.6,
+    "X": 4.9,
+    "2": 1.63
+   },
+   "public": {
+    "1": 16,
+    "X": 20,
+    "2": 64
+   },
+   "home_form": 5.5,
+   "away_form": 9.0,
+   "home_injuries": 0.5,
+   "away_injuries": 0,
+   "note": "Carolina 25-4-3, 9-1-0 last 10, no injuries listed"
+  },
+  {
+   "home": "New Jersey Devils",
+   "away": "New York Rangers",
+   "odds": {
+    "1": 1.68,
+    "X": 4.8,
+    "2": 4.35
+   },
+   "public": {
+    "1": 74,
+    "X": 16,
+    "2": 10
+   },
+   "home_form": 10,
+   "away_form": 4.5,
+   "home_injuries": 1,
+   "away_injuries": 3,
+   "note": "Devils on 10-game win streak. Rangers without Shesterkin (season) and many forwards"
+  },
+  {
+   "home": "Pittsburgh Penguins",
+   "away": "Tampa Bay Lightning",
+   "odds": {
+    "1": 2.9,
+    "X": 4.3,
+    "2": 2.23
+   },
+   "public": {
+    "1": 28,
+    "X": 26,
+    "2": 46
+   },
+   "home_form": 6,
+   "away_form": 4,
+   "home_injuries": 1,
+   "away_injuries": 3,
+   "note": "Tampa without Kucherov and Hagel, Cirelli doubtful, 3-5-2 last 10"
+  },
+  {
+   "home": "Boston Bruins",
+   "away": "Florida Panthers",
+   "odds": {
+    "1": 2.63,
+    "X": 4.4,
+    "2": 2.35
+   },
+   "public": {
+    "1": 33,
+    "X": 26,
+    "2": 41
+   },
+   "home_form": 4,
+   "away_form": 7.5,
+   "home_injuries": 2.5,
+   "away_injuries": 2,
+   "away_back_to_back": true,
+   "note": "Florida played a shootout in Philadelphia last night, Tkachuk out. Boston without E. Lindholm, Zadorov, Pastrnak uncertain"
+  },
+  {
+   "home": "Detroit Red Wings",
+   "away": "Los Angeles Kings",
+   "odds": {
+    "1": 2.48,
+    "X": 4.25,
+    "2": 2.55
+   },
+   "public": {
+    "1": 40,
+    "X": 26,
+    "2": 34
+   },
+   "home_form": 3,
+   "away_form": 6,
+   "home_injuries": 1.5,
+   "away_injuries": 0.5,
+   "note": "Detroit has lost 7 straight, goalie situation unclear"
+  },
+  {
+   "home": "Minnesota Wild",
+   "away": "Toronto Maple Leafs",
+   "odds": {
+    "1": 1.89,
+    "X": 4.6,
+    "2": 3.55
+   },
+   "public": {
+    "1": 71,
+    "X": 16,
+    "2": 13
+   },
+   "home_form": 5.5,
+   "away_form": 5,
+   "home_injuries": 2.5,
+   "away_injuries": 2.5,
+   "note": "Minnesota without Kaprizov. Toronto missing Tanev, Ekman-Larsson, Domi and more"
+  },
+  {
+   "home": "St. Louis Blues",
+   "away": "Winnipeg Jets",
+   "odds": {
+    "1": 2.4,
+    "X": 4.35,
+    "2": 2.6
+   },
+   "public": {
+    "1": 42,
+    "X": 25,
+    "2": 33
+   },
+   "home_form": 4.5,
+   "away_form": 4.5,
+   "home_injuries": 1,
+   "away_injuries": 0,
+   "note": "Both 4-5-1 last 10. Winnipeg injury list not found"
+  },
+  {
+   "home": "Dallas Stars",
+   "away": "Washington Capitals",
+   "odds": {
+    "1": 2.32,
+    "X": 4.4,
+    "2": 2.65
+   },
+   "public": {
+    "1": 54,
+    "X": 22,
+    "2": 24
+   },
+   "home_form": 7,
+   "away_form": 7,
+   "home_injuries": 2,
+   "away_injuries": 0.5,
+   "note": "Dallas thin at centre (Duchene, Faksa out). Washington on 4 straight wins, Chychrun and Kyrou expected back"
+  }
+ ]
+}
