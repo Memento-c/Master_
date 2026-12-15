@@ -50,6 +50,8 @@ class Match:
     home_back_to_back: bool = False
     away_back_to_back: bool = False
     note: str = ""
+    checkup: str = ""   # what a later re-check found
+    result: str = ""    # "1", "X" or "2" once the game is over
     prob: dict = field(default_factory=dict)
     market: dict = field(default_factory=dict)
 

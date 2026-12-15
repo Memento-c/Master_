@@ -1,5 +1,9 @@
 {
  "_comment": "Powerplay Tue 15 Dec 2026 (NHL). Odds and public % from the Svenska Spel coupon at 20:08. Form = points in last 10 games divided by 2. Injuries 0-3 from covers.com / team previews, same day.",
+ "_checkup": {
+  "time": "22:50 Stockholm",
+  "note": "Every point in the original brief, checked again at 22:50 Swedish time with the late team news."
+ },
  "_played": [
   {
    "rows": 144,
@@ -32,6 +36,96 @@
    ]
   }
  ],
+ "_site": {
+  "kicker": "Svenska Spel Powerplay · NHL round, 15 December 2026",
+  "lede": "Eight NHL games, 1 X 2 after 60 minutes, and only 8 of 8 pays. First puck drops at 01:00 Swedish time. Last checked at 22:50.",
+  "coupon_names": [
+   "Main",
+   "Gamble"
+  ],
+  "brief": [
+   {
+    "what": "Each team's form",
+    "state": "Checked",
+    "finding": "Last-10 records for all 16 teams. Hottest are New Jersey (10-0-0) and Carolina (9-1-0). Coldest is Detroit with seven straight losses."
+   },
+   {
+    "what": "Injuries",
+    "state": "Partly: Winnipeg unknown",
+    "finding": "Updated with the late news. Boston is without Pastrnak, Detroit starts its third goalie, and the Devils get Bratt back. Winnipeg's injury list could not be found."
+   },
+   {
+    "what": "Back-to-back games",
+    "state": "Checked",
+    "finding": "Only Florida played yesterday, a shootout loss in Philadelphia. The other 15 teams are rested."
+   },
+   {
+    "what": "Best chance of winning",
+    "state": "Checked",
+    "finding": "Two clear favourites: New Jersey at 68% and Carolina at 64%. The other six games are close, so they carry half or full guards."
+   },
+   {
+    "what": "The odds",
+    "state": "Partly: odds from 20:08",
+    "finding": "Every number starts from the coupon odds with the bookmaker margin removed. The odds could not be re-read at 22:50, so late moves are not included."
+   },
+   {
+    "what": "Public opinion",
+    "state": "Checked",
+    "finding": "The public is heavy on Minnesota (71%) and Dallas (54%). The odds say both are overplayed, and that is where the value sits."
+   },
+   {
+    "what": "Gamble a bit, not too much",
+    "state": "Checked",
+    "finding": "144 rows at 1 kr cover the realistic outcomes. 32 rows at 2 kr add weight on Washington winning away. 208 kr in total."
+   },
+   {
+    "what": "Room for an outlier",
+    "state": "Checked",
+    "finding": "Toronto away in match 6. The model gives it 28% and only 13% of the public plays it. Both coupons cover it."
+   }
+  ],
+  "verdict": [
+   "The fresh check changes nothing on the main coupon. Run again with the late news, the model picks the same 144 rows, now at 16.5%.",
+   "On the gamble coupon the model would now lean slightly toward spiking LA instead of Washington, 6.1% against 5.2%. The gap is small and the coupon as played is still sound.",
+   "The weak spots are the same as before. No draw is covered in matches 3, 4, 5 and 8, and about one NHL game in five is level after 60 minutes. Carolina and New Jersey must both win in regulation.",
+   "Put plainly, this coupon misses about five nights out of six. That is a fair shot for Powerplay, and the nights it lands the pot is shared with fewer people than average."
+  ],
+  "sources": [
+   [
+    "ESPN standings",
+    "https://www.espn.com/nhl/standings"
+   ],
+   [
+    "Covers injury report",
+    "https://www.covers.com/sport/hockey/nhl/injuries"
+   ],
+   [
+    "Daily Faceoff starting goalies",
+    "https://www.dailyfaceoff.com/starting-goalies/2026-12-15"
+   ],
+   [
+    "NHL.com projected lineups",
+    "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season"
+   ],
+   [
+    "Scores from 14 December",
+    "https://insidetherink.com/stats/nhl/scores/2026-12-14/"
+   ],
+   [
+    "Daily Faceoff on Pastrnak",
+    "https://www.dailyfaceoff.com/news/bruins-hampus-lindholm-out-at-least-a-few-weeks-david-pastrnak-day-to-day"
+   ],
+   [
+    "Leafs at Wild preview",
+    "https://www.pensionplanpuppets.com/preview-leafs-visit-minnesota/"
+   ],
+   [
+    "Powerplay rules",
+    "https://hurbra.se/powerplay/"
+   ]
+  ]
+ },
  "matches": [
   {
    "home": "Columbus Blue Jackets",
@@ -50,7 +144,8 @@
    "away_form": 9.0,
    "home_injuries": 0.5,
    "away_injuries": 0,
-   "note": "Carolina 25-4-3, 9-1-0 last 10, no injuries listed"
+   "note": "Carolina 25-4-3, 9-1-0 last 10, no injuries listed",
+   "checkup": "No change. Kochetkov (16-2-1) likely in goal for Carolina, Greaves confirmed for Columbus. Werenski expected to play."
   },
   {
    "home": "New Jersey Devils",
@@ -67,9 +162,10 @@
    },
    "home_form": 10,
    "away_form": 4.5,
-   "home_injuries": 1,
+   "home_injuries": 0.5,
    "away_injuries": 3,
-   "note": "Devils on 10-game win streak. Rangers without Shesterkin (season) and many forwards"
+   "note": "Devils on 10-game win streak. Rangers without Shesterkin (season) and many forwards",
+   "checkup": "Better for the Devils: Bratt and Rodrigues return. Hellebuyck (15-1-0) likely starts. Rangers start Korpisalo and still miss seven skaters."
   },
   {
    "home": "Pittsburgh Penguins",
@@ -88,7 +184,8 @@
    "away_form": 4,
    "home_injuries": 1,
    "away_injuries": 3,
-   "note": "Tampa without Kucherov and Hagel, Cirelli doubtful, 3-5-2 last 10"
+   "note": "Tampa without Kucherov and Hagel, Cirelli doubtful, 3-5-2 last 10",
+   "checkup": "No change. Kucherov misses a seventh straight game, Hagel is out and Cirelli is questionable. Silovs confirmed for Pittsburgh."
   },
   {
    "home": "Boston Bruins",
@@ -105,10 +202,11 @@
    },
    "home_form": 4,
    "away_form": 7.5,
-   "home_injuries": 2.5,
+   "home_injuries": 3,
    "away_injuries": 2,
    "away_back_to_back": true,
-   "note": "Florida played a shootout in Philadelphia last night, Tkachuk out. Boston without E. Lindholm, Zadorov, Pastrnak uncertain"
+   "note": "Florida played a shootout in Philadelphia last night, Tkachuk out. Boston without E. Lindholm, Zadorov, Pastrnak uncertain",
+   "checkup": "Worse for Boston: Pastrnak is on injured reserve and Hampus Lindholm is out for weeks. Florida skipped the morning skate after last night's shootout. Tkachuk is out."
   },
   {
    "home": "Detroit Red Wings",
@@ -125,9 +223,10 @@
    },
    "home_form": 3,
    "away_form": 6,
-   "home_injuries": 1.5,
+   "home_injuries": 2.5,
    "away_injuries": 0.5,
-   "note": "Detroit has lost 7 straight, goalie situation unclear"
+   "note": "Detroit has lost 7 straight, goalie situation unclear",
+   "checkup": "Worse for Detroit: third goalie Postava starts, so neither Gibson nor Montembeault is ready. Kuemper likely for LA."
   },
   {
    "home": "Minnesota Wild",
@@ -144,9 +243,10 @@
    },
    "home_form": 5.5,
    "away_form": 5,
-   "home_injuries": 2.5,
-   "away_injuries": 2.5,
-   "note": "Minnesota without Kaprizov. Toronto missing Tanev, Ekman-Larsson, Domi and more"
+   "home_injuries": 2,
+   "away_injuries": 1.5,
+   "note": "Minnesota without Kaprizov. Toronto missing Tanev, Ekman-Larsson, Domi and more",
+   "checkup": "Slightly better for both: Brodin returns for Minnesota, Ekman-Larsson for Toronto. Kaprizov is still out. Wallstedt (19-5-5) confirmed in goal."
   },
   {
    "home": "St. Louis Blues",
@@ -165,7 +265,8 @@
    "away_form": 4.5,
    "home_injuries": 1,
    "away_injuries": 0,
-   "note": "Both 4-5-1 last 10. Winnipeg injury list not found"
+   "note": "Both 4-5-1 last 10. Winnipeg injury list not found",
+   "checkup": "No change. Hofer likely for St. Louis, Skinner likely for Winnipeg. Winnipeg's injury list could not be found."
   },
   {
    "home": "Dallas Stars",
@@ -184,7 +285,8 @@
    "away_form": 7,
    "home_injuries": 2,
    "away_injuries": 0.5,
-   "note": "Dallas thin at centre (Duchene, Faksa out). Washington on 4 straight wins, Chychrun and Kyrou expected back"
+   "note": "Dallas thin at centre (Duchene, Faksa out). Washington on 4 straight wins, Chychrun and Kyrou expected back",
+   "checkup": "No change. Oettinger confirmed for Dallas. Washington's goalie is not confirmed."
   }
  ]
 }

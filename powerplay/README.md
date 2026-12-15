@@ -48,3 +48,15 @@ The odds already include most of what is known, so the adjustments are kept
 small and the weights at the top of `predictor.py` are educated guesses, not
 fitted on past results. Hitting 8/8 is hard even with a good system. Play for
 fun, with money you're fine losing.
+
+## The web page
+
+`build_site.py` turns a round file into the Powerplay Strike page:
+
+```bash
+python powerplay/build_site.py powerplay/rounds/2026-12-15.json powerplay/site/index.html
+```
+
+The round file can carry `_played` (the coupons played), `_checkup` and
+`_site` (headline text, the checkup against the brief, verdict and sources).
+See `rounds/2026-12-15.json` for a full example.

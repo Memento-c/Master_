@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anthony&#x27;s &amp; Angelica&#x27;s Powerplay Strike</title>
+<meta name="claude:search" content="A hockey betting sheet for Svenska Spel Powerplay. It shows one round of eight matches with the signs played on each coupon, the model&#x27;s chances next to the public&#x27;s, and a checkup of form, injuries and back-to-back games. A read-only page styled like a rink-side scoreboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout: one centred column, rink markings (blue line, red line, blue line) as the only ornament. */
+  --ice: #EEF3F7;
+  --sheet: #FFFFFF;
+  --ink: #0E2238;
+  --muted: #55677A;
+  --line: #D3DEE7;
+  --home: #1F5FA8;
+  --away: #C8102E;
+  --draw: #8696A6;
+  --good: #1E7B4F;
+  --warn: #9A5B00;
+  --font-display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Barlow", "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ice: #0B1622; --sheet: #13212F; --ink: #E8EFF5; --muted: #98A9B9; --line: #26394C;
+    --home: #6FA8E6; --away: #F0627A; --draw: #6F8193; --good: #5CC592; --warn: #E0A63F;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ice: #0B1622; --sheet: #13212F; --ink: #E8EFF5; --muted: #98A9B9; --line: #26394C;
+  --home: #6FA8E6; --away: #F0627A; --draw: #6F8193; --good: #5CC592; --warn: #E0A63F;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--ice); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: 28px 16px 56px; display: flex; flex-direction: column; gap: 28px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.05; }
+h1 { font-size: clamp(2.1rem, 7vw, 3.4rem); font-weight: 700; text-transform: uppercase; letter-spacing: 0.01em; }
+h2 { font-size: 1.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+h3 { font-size: 1.35rem; font-weight: 600; }
+p { margin: 0; max-width: 65ch; }
+a { color: var(--home); }
+a:focus-visible { outline: 2px solid var(--away); outline-offset: 2px; }
+.masthead { display: flex; flex-direction: column; gap: 10px; }
+.kicker { font-family: var(--font-display); font-size: 1.05rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.rink { display: grid; grid-template-columns: 1fr 6px 1fr 6px 1fr; height: 6px; margin-top: 6px; }
+.rink i { display: block; }
+.rink i:nth-child(1), .rink i:nth-child(3), .rink i:nth-child(5) { background: var(--line); height: 2px; align-self: center; }
+.rink i:nth-child(2), .rink i:nth-child(4) { background: var(--home); }
+.rink i:nth-child(3) { background: var(--away); height: 6px; }
+.lede { color: var(--muted); }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.tile { background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; padding: 14px; display: flex; flex-direction: column; gap: 2px; }
+.tile .label { font-size: 0.82rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.tile .big { font-family: var(--font-display); font-size: 2rem; font-weight: 700; line-height: 1.1; }
+.tile .sub { font-size: 0.88rem; color: var(--muted); }
+section { display: flex; flex-direction: column; gap: 14px; }
+.matches { display: flex; flex-direction: column; gap: 12px; }
+.match { background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; padding: 16px; display: grid; grid-template-columns: 1fr auto; gap: 14px 20px; }
+.match-head { display: flex; gap: 12px; align-items: baseline; min-width: 0; }
+.num { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--muted); }
+.teams { min-width: 0; }
+.teams h3 span { color: var(--muted); font-weight: 500; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.chip { font-size: 0.78rem; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.chip.warn { border-color: var(--warn); color: var(--warn); }
+.chip.good { border-color: var(--good); color: var(--good); }
+.coupons { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+.coupon { display: flex; align-items: center; gap: 8px; }
+.coupon .name { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.signs { display: flex; gap: 4px; }
+.sign { width: 34px; height: 34px; display: grid; place-items: center; border: 1.5px solid var(--line); border-radius: 4px; font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; color: var(--muted); }
+.sign.on { background: var(--ink); border-color: var(--ink); color: var(--sheet); }
+.bars { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-items: center; }
+.bars .lab { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.bar { display: flex; height: 24px; border-radius: 3px; overflow: hidden; gap: 2px; }
+.bar.thin { height: 16px; }
+.seg { display: grid; place-items: center; color: #fff; font-size: 0.82rem; font-weight: 600; min-width: 0; white-space: nowrap; }
+.bar.thin .seg { font-size: 0.72rem; }
+.seg.h { background: var(--home); } .seg.x { background: var(--draw); } .seg.a { background: var(--away); }
+:root[data-theme="dark"] .seg { color: #0B1622; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .seg { color: #0B1622; } }
+.why { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; font-size: 0.95rem; }
+.why .tag { font-weight: 600; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.85rem; color: var(--muted); }
+.legend b { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; }
+.check { background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; }
+.check-row { display: grid; grid-template-columns: 150px 1fr; gap: 4px 16px; padding: 12px 16px; border-top: 1px solid var(--line); }
+.check-row:first-child { border-top: 0; }
+.check-row .what { font-weight: 600; }
+.check-row .state { font-size: 0.82rem; color: var(--good); }
+.check-row .state.warn { color: var(--warn); }
+.verdict { border-left: 4px solid var(--away); padding: 4px 0 4px 16px; display: flex; flex-direction: column; gap: 8px; }
+.sources { font-size: 0.88rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 14px; }
+footer { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; }
+@media (max-width: 640px) {
+  .tiles { grid-template-columns: repeat(2, 1fr); }
+  .match { grid-template-columns: 1fr; }
+  .coupons { align-items: flex-start; }
+  .check-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <span class="kicker">Svenska Spel Powerplay · NHL round, 15 December 2026</span>
+    <h1>Anthony&#x27;s &amp; Angelica&#x27;s Powerplay Strike</h1>
+    <div class="rink" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="lede">Eight NHL games, 1 X 2 after 60 minutes, and only 8 of 8 pays. First puck drops at 01:00 Swedish time. Last checked at 22:50.</p>
+  </header>
+
+  <div class="tiles"><div class="tile"><span class="label">Total stake</span><span class="big">208 kr</span><span class="sub">2 coupons</span></div><div class="tile"><span class="label">Main coupon</span><span class="big">16.5%</span><span class="sub">chance of 8 of 8 · 144 rows × 1 kr</span></div><div class="tile"><span class="label">Gamble coupon</span><span class="big">5.2%</span><span class="sub">chance of 8 of 8 · 32 rows × 2 kr</span></div><div class="tile"><span class="label">Outlier pick</span><span class="big">Maple Leafs</span><span class="sub">match 6, sign 2 · model 28%, public 13%</span></div></div>
+
+  <section>
+    <h2>The coupon</h2>
+    <div class="legend"><span><b style="background:var(--home)"></b>1 home win</span><span><b style="background:var(--draw)"></b>X draw after 60 minutes</span><span><b style="background:var(--away)"></b>2 away win</span><span>Dark boxes are the signs played</span></div>
+    <div class="matches">
+<article class="match">
+  <div class="match-head"><span class="num">1</span>
+    <div class="teams"><h3>Columbus Blue Jackets <span>vs</span> Carolina Hurricanes</h3>
+    <div class="chips"></div></div></div>
+  <div class="coupons"><div class="coupon"><span class="name">Main</span><span class="signs" aria-label="Played: 2"><span class="sign">1</span><span class="sign">X</span><span class="sign on">2</span></span></div><div class="coupon"><span class="name">Gamble</span><span class="signs" aria-label="Played: 2"><span class="sign">1</span><span class="sign">X</span><span class="sign on">2</span></span></div></div>
+  <div class="bars"><span class="lab">Model</span><div class="bar"><div class="seg h" style="flex:17.3">17%</div><div class="seg x" style="flex:18.9">19%</div><div class="seg a" style="flex:63.8">64%</div></div><span class="lab">Public</span><div class="bar thin"><div class="seg h" style="flex:16.0">16%</div><div class="seg x" style="flex:20.0">20%</div><div class="seg a" style="flex:64.0">64%</div></div></div>
+  <div class="why"><p><span class="tag">Why:</span> Carolina 25-4-3, 9-1-0 last 10, no injuries listed</p><p><span class="tag">Checkup:</span> No change. Kochetkov (16-2-1) likely in goal for Carolina, Greaves confirmed for Columbus. Werenski expected to play.</p></div>
+</article>
+<article class="match">
+  <div class="match-head"><span class="num">2</span>
+    <div class="teams"><h3>New Jersey Devils <span>vs</span> New York Rangers</h3>
+    <div class="chips"></div></div></div>
+  <div class="coupons"><div class="coupon"><span class="name">Main</span><span class="signs" aria-label="Played: 1"><span class="sign on">1</span><span class="sign">X</span><span class="sign">2</span></span></div><div class="coupon"><span class="name">Gamble</span><span class="signs" aria-label="Played: 1"><span class="sign on">1</span><span class="sign">X</span><span class="sign">2</span></span></div></div>
+  <div class="bars"><span class="lab">Model</span><div class="bar"><div class="seg h" style="flex:67.7">68%</div><div class="seg x" style="flex:18.3">18%</div><div class="seg a" style="flex:13.9">14%</div></div><span class="lab">Public</span><div class="bar thin"><div class="seg h" style="flex:74.0">74%</div><div class="seg x" style="flex:16.0">16%</div><div class="seg a" style="flex:10.0">10%</div></div></div>
+  <div class="why"><p><span class="tag">Why:</span> Devils on 10-game win streak. Rangers without Shesterkin (season) and many forwards</p><p><span class="tag">Checkup:</span> Better for the Devils: Bratt and Rodrigues return. Hellebuyck (15-1-0) likely starts. Rangers start Korpisalo and still miss seven skaters.</p></div>
+</article>
+<article class="match">
+  <div class="match-head"><span class="num">3</span>
+    <div class="teams"><h3>Pittsburgh Penguins <span>vs</span> Tampa Bay Lightning</h3>
+    <div class="chips"><span class="chip good">Sign 1 underplayed by the public</span></div></div></div>
+  <div class="coupons"><div class="coupon"><span class="name">Main</span><span class="signs" aria-label="Played: 1 2"><span class="sign on">1</span><span class="sign">X</span><span class="sign on">2</span></span></div><div class="coupon"><span class="name">Gamble</span><span class="signs" aria-label="Played: 1 2"><span class="sign on">1</span><span class="sign">X</span><span class="sign on">2</span></span></div></div>
+  <div class="bars"><span class="lab">Model</span><div class="bar"><div class="seg h" style="flex:41.2">41%</div><div class="seg x" style="flex:21.5">21%</div><div class="seg a" style="flex:37.4">37%</div></div><span class="lab">Public</span><div class="bar thin"><div class="seg h" style="flex:28.0">28%</div><div class="seg x" style="flex:26.0">26%</div><div class="seg a" style="flex:46.0">46%</div></div></div>
+  <div class="why"><p><span class="tag">Why:</span> Tampa without Kucherov and Hagel, Cirelli doubtful, 3-5-2 last 10</p><p><span class="tag">Checkup:</span> No change. Kucherov misses a seventh straight game, Hagel is out and Cirelli is questionable. Silovs confirmed for Pittsburgh.</p></div>
+</article>
+<article class="match">
+  <div class="match-head"><span class="num">4</span>
+    <div class="teams"><h3>Boston Bruins <span>vs</span> Florida Panthers</h3>
+    <div class="chips"><span class="chip warn">Panthers played yesterday</span></div></div></div>
+  <div class="coupons"><div class="coupon"><span class="name">Main</span><span class="signs" aria-label="Played: 1 2"><span class="sign on">1</span><span class="sign">X</span><span class="sign on">2</span></span></div><div class="coupon"><span class="name">Gamble</span><span class="signs" aria-label="Played: 1 2"><span class="sign on">1</span><span class="sign">X</span><span class="sign on">2</span></span></div></div>
+  <div class="bars"><span class="lab">Model</span><div class="bar"><div class="seg h" style="flex:33.6">34%</div><div class="seg x" style="flex:21.4">21%</div><div class="seg a" style="flex:45.0">45%</div></div><span class="lab">Public</span><div class="bar thin"><div class="seg h" style="flex:33.0">33%</div><div class="seg x" style="flex:26.0">26%</div><div class="seg a" style="flex:41.0">41%</div></div></div>
+  <div class="why"><p><span class="tag">Why:</span> Florida played a shootout in Philadelphia last night, Tkachuk out. Boston without E. Lindholm, Zadorov, Pastrnak uncertain</p><p><span class="tag">Checkup:</span> Worse for Boston: Pastrnak is on injured reserve and Hampus Lindholm is out for weeks. Florida skipped the morning skate after last night&#x27;s shootout. Tkachuk is out.</p></div>
+</article>
+<article class="match">
+  <div class="match-head"><span class="num">5</span>
+    <div class="teams"><h3>Detroit Red Wings <span>vs</span> Los Angeles Kings</h3>
+    <div class="chips"><span class="chip good">Sign 2 underplayed by the public</span></div></div></div>
+  <div class="coupons"><div class="coupon"><span class="name">Main</span><span class="signs" aria-label="Played: 1 2"><span class="sign on">1</span><span class="sign">X</span><span class="sign on">2</span></span></div><div class="coupon"><span class="name">Gamble</span><span class="signs" aria-label="Played: 1 2"><span class="sign on">1</span><span class="sign">X</span><span class="sign on">2</span></span></div></div>
+  <div class="bars"><span class="lab">Model</span><div class="bar"><div class="seg h" style="flex:31.7">32%</div><div class="seg x" style="flex:21.4">21%</div><div class="seg a" style="flex:46.9">47%</div></div><span class="lab">Public</span><div class="bar thin"><div class="seg h" style="flex:40.0">40%</div><div class="seg x" style="flex:26.0">26%</div><div class="seg a" style="flex:34.0">34%</div></div></div>
+  <div class="why"><p><span class="tag">Why:</span> Detroit has lost 7 straight, goalie situation unclear</p><p><span class="tag">Checkup:</span> Worse for Detroit: third goalie Postava starts, so neither Gibson nor Montembeault is ready. Kuemper likely for LA.</p></div>
+</article>
+<article class="match">
+  <div class="match-head"><span class="num">6</span>
+    <div class="teams"><h3>Minnesota Wild <span>vs</span> Toronto Maple Leafs</h3>
+    <div class="chips"><span class="chip good">Sign X underplayed by the public</span><span class="chip good">Sign 2 underplayed by the public</span></div></div></div>
+  <div class="coupons"><div class="coupon"><span class="name">Main</span><span class="signs" aria-label="Played: 1 X 2"><span class="sign on">1</span><span class="sign on">X</span><span class="sign on">2</span></span></div><div class="coupon"><span class="name">Gamble</span><span class="signs" aria-label="Played: 1 2"><span class="sign on">1</span><span class="sign">X</span><span class="sign on">2</span></span></div></div>
+  <div class="bars"><span class="lab">Model</span><div class="bar"><div class="seg h" style="flex:51.0">51%</div><div class="seg x" style="flex:21.0">21%</div><div class="seg a" style="flex:28.0">28%</div></div><span class="lab">Public</span><div class="bar thin"><div class="seg h" style="flex:71.0">71%</div><div class="seg x" style="flex:16.0">16%</div><div class="seg a" style="flex:13.0">13%</div></div></div>
+  <div class="why"><p><span class="tag">Why:</span> Minnesota without Kaprizov. Toronto missing Tanev, Ekman-Larsson, Domi and more</p><p><span class="tag">Checkup:</span> Slightly better for both: Brodin returns for Minnesota, Ekman-Larsson for Toronto. Kaprizov is still out. Wallstedt (19-5-5) confirmed in goal.</p></div>
+</article>
+<article class="match">
+  <div class="match-head"><span class="num">7</span>
+    <div class="teams"><h3>St. Louis Blues <span>vs</span> Winnipeg Jets</h3>
+    <div class="chips"></div></div></div>
+  <div class="coupons"><div class="coupon"><span class="name">Main</span><span class="signs" aria-label="Played: 1 X 2"><span class="sign on">1</span><span class="sign on">X</span><span class="sign on">2</span></span></div><div class="coupon"><span class="name">Gamble</span><span class="signs" aria-label="Played: 1 2"><span class="sign on">1</span><span class="sign">X</span><span class="sign on">2</span></span></div></div>
+  <div class="bars"><span class="lab">Model</span><div class="bar"><div class="seg h" style="flex:38.3">38%</div><div class="seg x" style="flex:21.9">22%</div><div class="seg a" style="flex:39.8">40%</div></div><span class="lab">Public</span><div class="bar thin"><div class="seg h" style="flex:42.0">42%</div><div class="seg x" style="flex:25.0">25%</div><div class="seg a" style="flex:33.0">33%</div></div></div>
+  <div class="why"><p><span class="tag">Why:</span> Both 4-5-1 last 10. Winnipeg injury list not found</p><p><span class="tag">Checkup:</span> No change. Hofer likely for St. Louis, Skinner likely for Winnipeg. Winnipeg&#x27;s injury list could not be found.</p></div>
+</article>
+<article class="match">
+  <div class="match-head"><span class="num">8</span>
+    <div class="teams"><h3>Dallas Stars <span>vs</span> Washington Capitals</h3>
+    <div class="chips"><span class="chip good">Sign 2 underplayed by the public</span></div></div></div>
+  <div class="coupons"><div class="coupon"><span class="name">Main</span><span class="signs" aria-label="Played: 1 2"><span class="sign on">1</span><span class="sign">X</span><span class="sign on">2</span></span></div><div class="coupon"><span class="name">Gamble</span><span class="signs" aria-label="Played: 2"><span class="sign">1</span><span class="sign">X</span><span class="sign on">2</span></span></div></div>
+  <div class="bars"><span class="lab">Model</span><div class="bar"><div class="seg h" style="flex:38.4">38%</div><div class="seg x" style="flex:21.4">21%</div><div class="seg a" style="flex:40.2">40%</div></div><span class="lab">Public</span><div class="bar thin"><div class="seg h" style="flex:54.0">54%</div><div class="seg x" style="flex:22.0">22%</div><div class="seg a" style="flex:24.0">24%</div></div></div>
+  <div class="why"><p><span class="tag">Why:</span> Dallas thin at centre (Duchene, Faksa out). Washington on 4 straight wins, Chychrun and Kyrou expected back</p><p><span class="tag">Checkup:</span> No change. Oettinger confirmed for Dallas. Washington&#x27;s goalie is not confirmed.</p></div>
+</article></div>
+  </section>
+
+  <section>
+    <h2>Checkup against the brief</h2>
+    <p class="lede">Every point in the original brief, checked again at 22:50 Swedish time with the late team news.</p>
+    <div class="check"><div class="check-row"><div><div class="what">Each team&#x27;s form</div><div class="state">Checked</div></div><p>Last-10 records for all 16 teams. Hottest are New Jersey (10-0-0) and Carolina (9-1-0). Coldest is Detroit with seven straight losses.</p></div><div class="check-row"><div><div class="what">Injuries</div><div class="state warn">Partly: Winnipeg unknown</div></div><p>Updated with the late news. Boston is without Pastrnak, Detroit starts its third goalie, and the Devils get Bratt back. Winnipeg&#x27;s injury list could not be found.</p></div><div class="check-row"><div><div class="what">Back-to-back games</div><div class="state">Checked</div></div><p>Only Florida played yesterday, a shootout loss in Philadelphia. The other 15 teams are rested.</p></div><div class="check-row"><div><div class="what">Best chance of winning</div><div class="state">Checked</div></div><p>Two clear favourites: New Jersey at 68% and Carolina at 64%. The other six games are close, so they carry half or full guards.</p></div><div class="check-row"><div><div class="what">The odds</div><div class="state warn">Partly: odds from 20:08</div></div><p>Every number starts from the coupon odds with the bookmaker margin removed. The odds could not be re-read at 22:50, so late moves are not included.</p></div><div class="check-row"><div><div class="what">Public opinion</div><div class="state">Checked</div></div><p>The public is heavy on Minnesota (71%) and Dallas (54%). The odds say both are overplayed, and that is where the value sits.</p></div><div class="check-row"><div><div class="what">Gamble a bit, not too much</div><div class="state">Checked</div></div><p>144 rows at 1 kr cover the realistic outcomes. 32 rows at 2 kr add weight on Washington winning away. 208 kr in total.</p></div><div class="check-row"><div><div class="what">Room for an outlier</div><div class="state">Checked</div></div><p>Toronto away in match 6. The model gives it 28% and only 13% of the public plays it. Both coupons cover it.</p></div></div>
+  </section>
+
+  <section>
+    <h2>Honest verdict</h2>
+    <div class="verdict"><p>The fresh check changes nothing on the main coupon. Run again with the late news, the model picks the same 144 rows, now at 16.5%.</p><p>On the gamble coupon the model would now lean slightly toward spiking LA instead of Washington, 6.1% against 5.2%. The gap is small and the coupon as played is still sound.</p><p>The weak spots are the same as before. No draw is covered in matches 3, 4, 5 and 8, and about one NHL game in five is level after 60 minutes. Carolina and New Jersey must both win in regulation.</p><p>Put plainly, this coupon misses about five nights out of six. That is a fair shot for Powerplay, and the nights it lands the pot is shared with fewer people than average.</p></div>
+  </section>
+
+  <footer>
+    <div class="sources">Sources: <a href="https://www.espn.com/nhl/standings">ESPN standings</a><a href="https://www.covers.com/sport/hockey/nhl/injuries">Covers injury report</a><a href="https://www.dailyfaceoff.com/starting-goalies/2026-12-15">Daily Faceoff starting goalies</a><a href="https://www.nhl.com/news/nhl-lineup-projections-2026-27-season">NHL.com projected lineups</a><a href="https://insidetherink.com/stats/nhl/scores/2026-12-14/">Scores from 14 December</a><a href="https://www.dailyfaceoff.com/news/bruins-hampus-lindholm-out-at-least-a-few-weeks-david-pastrnak-day-to-day">Daily Faceoff on Pastrnak</a><a href="https://www.pensionplanpuppets.com/preview-leafs-visit-minnesota/">Leafs at Wild preview</a><a href="https://hurbra.se/powerplay/">Powerplay rules</a></div>
+    <p style="margin-top:10px">Chances are model estimates built on bookmaker odds, not promises. Only 8 of 8 pays. Play for fun.</p>
+  </footer>
+</div>
+</body>
+</html>
