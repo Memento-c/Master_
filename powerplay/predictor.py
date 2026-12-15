@@ -19,6 +19,7 @@ Standard library only. Usage:
 from __future__ import annotations
 
 import argparse
+import itertools
 import json
 import math
 import sys
@@ -99,43 +100,36 @@ def build_system(matches: list[Match], max_rows: int, gamble: float) -> dict:
     Each sign is weighted by p * (p / public) ** gamble.
       gamble = 0   -> maximise the chance of 8 correct.
       gamble = 1   -> maximise expected payout (value against the public).
-    Start with one sign per match (a spike), then add the half/full guard
-    that buys the most weight per extra row until the budget is spent.
+    Every mix of spikes, half guards and full guards that fits the budget
+    is tried, and the one covering the most weight wins.
     """
     pub = {m.number: normalise_public(m.public) for m in matches}
 
     def weight(m: Match, s: str) -> float:
         return m.prob[s] * (m.prob[s] / pub[m.number][s]) ** gamble
 
-    picks = {m.number: [max(SIGNS, key=lambda s: weight(m, s))] for m in matches}
+    # For each match the best 1, 2 or 3 signs are simply the top ones by
+    # weight, so trying every mix of spikes and guards is only 3**n systems.
+    ranked = {m.number: sorted(SIGNS, key=lambda s: -weight(m, s)) for m in matches}
+    gains = {m.number: [math.log(sum(weight(m, s) for s in ranked[m.number][:k]))
+                        for k in (1, 2, 3)] for m in matches}
+
+    best = None
+    for sizes in itertools.product((1, 2, 3), repeat=len(matches)):
+        n_rows = math.prod(sizes)
+        if n_rows > max_rows:
+            continue
+        score = sum(gains[m.number][k - 1] for m, k in zip(matches, sizes))
+        if best is None or (score, -n_rows) > (best[0], -best[1]):
+            best = (score, n_rows, sizes)
+    if best is None:
+        raise ValueError("max_rows must be at least 1")
+
+    picks = {m.number: sorted(ranked[m.number][:k], key=SIGNS.index)
+             for m, k in zip(matches, best[2])}
 
     def rows() -> int:
-        return math.prod(len(v) for v in picks.values())
-
-    while True:
-        best = None
-        for m in matches:
-            chosen = picks[m.number]
-            if len(chosen) == 3:
-                continue
-            new_rows = rows() // len(chosen) * (len(chosen) + 1)
-            if new_rows > max_rows:
-                continue
-            covered = sum(weight(m, s) for s in chosen)
-            for s in SIGNS:
-                if s in chosen:
-                    continue
-                gain = math.log((covered + weight(m, s)) / covered)
-                cost = math.log((len(chosen) + 1) / len(chosen))
-                score = gain / cost
-                if best is None or score > best[0]:
-                    best = (score, m.number, s)
-        if best is None:
-            break
-        picks[best[1]].append(best[2])
-
-    for m in matches:
-        picks[m.number].sort(key=SIGNS.index)
+        return best[1]
 
     hit = math.prod(sum(m.prob[s] for s in picks[m.number]) for m in matches)
     public_hit = math.prod(sum(pub[m.number][s] for s in picks[m.number]) for m in matches)

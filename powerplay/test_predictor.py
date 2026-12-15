@@ -47,6 +47,15 @@ class PredictorTests(unittest.TestCase):
             self.assertLessEqual(system["rows"], budget)
             self.assertTrue(all(1 <= len(v) <= 3 for v in system["picks"].values()))
 
+    def test_bigger_budget_never_hurts(self):
+        matches = [make(number=i) for i in range(1, 9)]
+        for m in matches:
+            pp.adjust(m)
+        hits = [pp.build_system(matches, b, 0.0)["hit_chance"] for b in (96, 144, 166, 192)]
+        self.assertEqual(hits, sorted(hits))
+        # 192 rows fit the budget and beat the old greedy result of 144.
+        self.assertGreater(pp.build_system(matches, 192, 0.0)["rows"], 144)
+
     def test_zero_gamble_spikes_favourites(self):
         matches = [make(number=i) for i in range(1, 9)]
         for m in matches:
