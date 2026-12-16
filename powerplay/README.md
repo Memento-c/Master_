@@ -51,12 +51,8 @@ fun, with money you're fine losing.
 
 ## The web page
 
-`build_site.py` turns a round file into the Powerplay Strike page:
-
-```bash
-python powerplay/build_site.py powerplay/rounds/2026-12-15.json powerplay/site/index.html
-```
-
-The round file can carry `_played` (the coupons played), `_checkup` and
-`_site` (headline text, the checkup against the brief, verdict and sources).
-See `rounds/2026-12-15.json` for a full example.
+`site/index.html` is the Powerplay Strike page: a single file where the eight
+matches and up to three tickets are typed in and the same maths as
+`predictor.py` runs in the browser. Published as a Claude artifact, it saves
+the round for everyone it is shared with, can read a coupon screenshot and can
+look up form and injuries. Opened as a plain file it saves on that device only.

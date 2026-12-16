@@ -145,7 +145,8 @@
    "home_injuries": 0.5,
    "away_injuries": 0,
    "note": "Carolina 25-4-3, 9-1-0 last 10, no injuries listed",
-   "checkup": "No change. Kochetkov (16-2-1) likely in goal for Carolina, Greaves confirmed for Columbus. Werenski expected to play."
+   "checkup": "No change. Kochetkov (16-2-1) likely in goal for Carolina, Greaves confirmed for Columbus. Werenski expected to play.",
+   "result": "2"
   },
   {
    "home": "New Jersey Devils",
@@ -165,7 +166,8 @@
    "home_injuries": 0.5,
    "away_injuries": 3,
    "note": "Devils on 10-game win streak. Rangers without Shesterkin (season) and many forwards",
-   "checkup": "Better for the Devils: Bratt and Rodrigues return. Hellebuyck (15-1-0) likely starts. Rangers start Korpisalo and still miss seven skaters."
+   "checkup": "Better for the Devils: Bratt and Rodrigues return. Hellebuyck (15-1-0) likely starts. Rangers start Korpisalo and still miss seven skaters.",
+   "result": "2"
   },
   {
    "home": "Pittsburgh Penguins",
@@ -185,7 +187,8 @@
    "home_injuries": 1,
    "away_injuries": 3,
    "note": "Tampa without Kucherov and Hagel, Cirelli doubtful, 3-5-2 last 10",
-   "checkup": "No change. Kucherov misses a seventh straight game, Hagel is out and Cirelli is questionable. Silovs confirmed for Pittsburgh."
+   "checkup": "No change. Kucherov misses a seventh straight game, Hagel is out and Cirelli is questionable. Silovs confirmed for Pittsburgh.",
+   "result": "1"
   },
   {
    "home": "Boston Bruins",
@@ -206,7 +209,8 @@
    "away_injuries": 2,
    "away_back_to_back": true,
    "note": "Florida played a shootout in Philadelphia last night, Tkachuk out. Boston without E. Lindholm, Zadorov, Pastrnak uncertain",
-   "checkup": "Worse for Boston: Pastrnak is on injured reserve and Hampus Lindholm is out for weeks. Florida skipped the morning skate after last night's shootout. Tkachuk is out."
+   "checkup": "Worse for Boston: Pastrnak is on injured reserve and Hampus Lindholm is out for weeks. Florida skipped the morning skate after last night's shootout. Tkachuk is out.",
+   "result": "X"
   },
   {
    "home": "Detroit Red Wings",
@@ -226,7 +230,8 @@
    "home_injuries": 2.5,
    "away_injuries": 0.5,
    "note": "Detroit has lost 7 straight, goalie situation unclear",
-   "checkup": "Worse for Detroit: third goalie Postava starts, so neither Gibson nor Montembeault is ready. Kuemper likely for LA."
+   "checkup": "Worse for Detroit: third goalie Postava starts, so neither Gibson nor Montembeault is ready. Kuemper likely for LA.",
+   "result": "1"
   },
   {
    "home": "Minnesota Wild",
@@ -246,7 +251,8 @@
    "home_injuries": 2,
    "away_injuries": 1.5,
    "note": "Minnesota without Kaprizov. Toronto missing Tanev, Ekman-Larsson, Domi and more",
-   "checkup": "Slightly better for both: Brodin returns for Minnesota, Ekman-Larsson for Toronto. Kaprizov is still out. Wallstedt (19-5-5) confirmed in goal."
+   "checkup": "Slightly better for both: Brodin returns for Minnesota, Ekman-Larsson for Toronto. Kaprizov is still out. Wallstedt (19-5-5) confirmed in goal.",
+   "result": "X"
   },
   {
    "home": "St. Louis Blues",
@@ -266,7 +272,8 @@
    "home_injuries": 1,
    "away_injuries": 0,
    "note": "Both 4-5-1 last 10. Winnipeg injury list not found",
-   "checkup": "No change. Hofer likely for St. Louis, Skinner likely for Winnipeg. Winnipeg's injury list could not be found."
+   "checkup": "No change. Hofer likely for St. Louis, Skinner likely for Winnipeg. Winnipeg's injury list could not be found.",
+   "result": "X"
   },
   {
    "home": "Dallas Stars",
@@ -286,7 +293,12 @@
    "home_injuries": 2,
    "away_injuries": 0.5,
    "note": "Dallas thin at centre (Duchene, Faksa out). Washington on 4 straight wins, Chychrun and Kyrou expected back",
-   "checkup": "No change. Oettinger confirmed for Dallas. Washington's goalie is not confirmed."
+   "checkup": "No change. Oettinger confirmed for Dallas. Washington's goalie is not confirmed.",
+   "result": "2"
   }
- ]
+ ],
+ "_results": {
+  "main": "6 of 8, missed match 2 (Rangers won 3-2 in regulation) and match 4 (Boston-Florida level after 60)",
+  "gamble": "4 of 8"
+ }
 }
