@@ -143,8 +143,20 @@ section { display: flex; flex-direction: column; gap: 14px; }
 .sign[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--sheet); }
 .sign.hit { box-shadow: 0 0 0 2px var(--good); }
 .sign.miss { box-shadow: 0 0 0 2px var(--warn); }
-.result { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.result { display: flex; align-items: flex-end; gap: 10px; margin-left: auto; }
 .result select { width: auto; }
+.scorein { width: 120px !important; }
+.tablewrap { overflow-x: auto; background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; }
+table.res { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 0.95rem; }
+table.res th, table.res td { padding: 9px 12px; text-align: left; border-top: 1px solid var(--line); white-space: nowrap; }
+table.res thead th { border-top: 0; font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 500; }
+table.res td.mt { white-space: normal; min-width: 170px; }
+table.res td.mt b { font-weight: 600; }
+table.res .sg { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; }
+table.res tfoot td { font-weight: 600; }
+.mark { display: inline-block; font-size: 0.78rem; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); margin-left: 6px; }
+.mark.hit { border-color: var(--good); color: var(--good); }
+.mark.miss { border-color: var(--warn); color: var(--warn); }
 .srcs { font-size: 0.82rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 12px; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.85rem; color: var(--muted); }
 .legend b { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; }
@@ -189,6 +201,12 @@ dialog .actions { margin-top: 16px; justify-content: flex-end; }
   </div>
 
   <div class="tiles" id="tiles"></div>
+
+  <section id="results" hidden>
+    <h2>Results</h2>
+    <div class="verdict" id="res-lines"></div>
+    <div class="tablewrap"><table class="res"><thead id="res-head"></thead><tbody id="res-body"></tbody><tfoot id="res-foot"></tfoot></table></div>
+  </section>
 
   <section>
     <h2>Tickets</h2>
@@ -333,7 +351,7 @@ dialog .actions { margin-top: 16px; justify-content: flex-end; }
   };
   function blankMatch() {
     return { home: "", away: "", o1: null, oX: null, o2: null, p1: null, pX: null, p2: null,
-             hf: null, af: null, hi: null, ai: null, hb: false, ab: false, note: "", result: "", src: [] };
+             hf: null, af: null, hi: null, ai: null, hb: false, ab: false, note: "", result: "", score: "", src: [] };
   }
   function blankSigns() { return ["", "", "", "", "", "", "", ""]; }
   function defaultTicket(id) {
@@ -367,6 +385,7 @@ dialog .actions { margin-top: 16px; justify-content: flex-end; }
     m.hb = d.hb === true; m.ab = d.ab === true;
     m.note = str(d.note, 600);
     m.result = SIGNS.indexOf(d.result) >= 0 ? d.result : "";
+    m.score = str(d.score, 30);
     m.src = Array.isArray(d.src) ? d.src.filter(function (u) { return typeof u === "string" && /^https:\/\//.test(u); }).slice(0, 4) : [];
     return m;
   }
@@ -482,7 +501,10 @@ dialog .actions { margin-top: 16px; justify-content: flex-end; }
     var sel = el("select", { id: id + "-result", "data-kind": "matches", "data-id": id, "data-key": "result", "data-type": "text" }, [
       el("option", { value: "", text: "Not played" }), el("option", { value: "1", text: "1" }), el("option", { value: "X", text: "X" }), el("option", { value: "2", text: "2" })
     ]);
-    plays.appendChild(el("label", { "class": "result" }, [el("span", { "class": "lab", text: "Result after 60 min" }), sel]));
+    plays.appendChild(el("div", { "class": "result" }, [
+      el("label", { "class": "fld" }, [el("span", { text: "Result after 60 min" }), sel]),
+      el("label", { "class": "fld" }, [el("span", { text: "Final score" }), field("matches", id, "score", "text", { placeholder: "3–2 OT", "class": "scorein" })])
+    ]));
 
     return el("article", { "class": "card match", id: id }, [head, el("div", { "class": "inputs" }, [g4, g3]), note, r.srcs, r.bars, r.nobars, r.chips, plays]);
   }
@@ -647,6 +669,69 @@ dialog .actions { margin-top: 16px; justify-content: flex-end; }
       var um = state.matches[MIDS[upset.i]];
       var side = upset.k === 0 ? shortName(um.home, "Home") : upset.k === 2 ? shortName(um.away, "Away") : "Draw";
       tile("Outlier pick", side, "match " + (upset.i + 1) + ", sign " + SIGNS[upset.k] + " · model " + pct(upset.c.prob[upset.k]) + ", public " + pct(upset.c.pub[upset.k]));
+    }
+
+    // Results overview
+    var decidedIdx = [];
+    MIDS.forEach(function (id, i) { if (state.matches[id].result) decidedIdx.push(i); });
+    $("results").hidden = !decidedIdx.length;
+    if (decidedIdx.length) {
+      var lines = $("res-lines"), head = $("res-head"), body = $("res-body"), foot = $("res-foot");
+      lines.textContent = ""; head.textContent = ""; body.textContent = ""; foot.textContent = "";
+      var played = live.filter(function (tid) { return stats[tid].complete; });
+      var nDec = decidedIdx.length;
+      function listMatches(a) { return a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : String(a[0]); }
+      var tally = {};
+      played.forEach(function (tid) {
+        var t = state.tickets[tid], right = 0, missed = [];
+        decidedIdx.forEach(function (i) { if (t.signs[i].indexOf(state.matches[MIDS[i]].result) >= 0) right++; else missed.push(i + 1); });
+        tally[tid] = right;
+        var text = t.name + ": " + right + " of " + nDec + " right. ";
+        if (missed.length) text += "It missed match " + listMatches(missed) + ".";
+        else if (nDec === 8) text += "All eight. It hit!";
+        else text += "Still alive with " + (8 - nDec) + (8 - nDec === 1 ? " game" : " games") + " to go.";
+        lines.appendChild(el("p", { text: text }));
+      });
+      var draws = decidedIdx.filter(function (i) { return state.matches[MIDS[i]].result === "X"; }).length;
+      lines.appendChild(el("p", { text: draws + " of " + nDec + (nDec === 1 ? " game was" : " games were") + " level after 60 minutes. The usual share is about one in five." }));
+      var favN = 0, favOk = 0, pubN = 0, pubOk = 0, shock = null;
+      decidedIdx.forEach(function (i) {
+        var c = calc[i], res = SIGNS.indexOf(state.matches[MIDS[i]].result);
+        if (!c) return;
+        favN++; if (c.prob.indexOf(Math.max.apply(null, c.prob)) === res) favOk++;
+        if (c.hasPub) { pubN++; if (c.pub.indexOf(Math.max.apply(null, c.pub)) === res) pubOk++; }
+        if (!shock || c.prob[res] < shock.p) shock = { i: i, p: c.prob[res], k: res };
+      });
+      if (favN) lines.appendChild(el("p", { text: "The model's favourite came in " + favOk + " of " + favN + " times" + (pubN ? ", the public's favourite " + pubOk + " of " + pubN : "") + "." }));
+      if (shock && shock.p < 0.3) {
+        var sm = state.matches[MIDS[shock.i]];
+        var what = shock.k === 1 ? "a draw after 60 minutes" : (shock.k === 0 ? (sm.home || "the home team") : (sm.away || "the away team")) + " winning";
+        lines.appendChild(el("p", { text: "Biggest surprise: match " + (shock.i + 1) + ", " + what + ". The model gave that " + pct(shock.p) + "." }));
+      }
+      var hr = el("tr", null, [el("th", { text: "#" }), el("th", { text: "Match" }), el("th", { text: "Score" }), el("th", { text: "Sign" })]);
+      played.forEach(function (tid) { hr.appendChild(el("th", { text: state.tickets[tid].name })); });
+      head.appendChild(hr);
+      MIDS.forEach(function (id, i) {
+        var m = state.matches[id];
+        var mt = el("td", { "class": "mt" });
+        var home = el(m.result === "1" ? "b" : "span", { text: m.home || "Home" }), away = el(m.result === "2" ? "b" : "span", { text: m.away || "Away" });
+        mt.appendChild(home); mt.appendChild(document.createTextNode(" – ")); mt.appendChild(away);
+        var tr = el("tr", null, [el("td", { text: String(i + 1) }), mt, el("td", { text: m.score || (m.result ? "" : "Not played") }), el("td", { "class": "sg", text: m.result || "–" })]);
+        played.forEach(function (tid) {
+          var sg = state.tickets[tid].signs[i], td = el("td", null, [el("span", { "class": "sg", text: sg })]);
+          if (m.result) {
+            var ok = sg.indexOf(m.result) >= 0;
+            td.appendChild(el("span", { "class": "mark " + (ok ? "hit" : "miss"), text: ok ? "Hit" : "Miss" }));
+          }
+          tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+      if (played.length) {
+        var fr = el("tr", null, [el("td"), el("td", { text: "Right" }), el("td"), el("td")]);
+        played.forEach(function (tid) { fr.appendChild(el("td", { text: tally[tid] + " of " + nDec })); });
+        foot.appendChild(fr);
+      }
     }
 
     // Honest read
