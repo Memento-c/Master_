@@ -51,3 +51,13 @@ export async function readReport(file) {
   if (text(data?.title) && (text(data.severity) || text(data.description))) return [finding(data)];
   throw new Error('Expected Decepticon findings, a benchmark report or SARIF results.');
 }
+
+export function filterEntries(entries, { source, status, query }) {
+  const search = query.trim().toLowerCase();
+  return entries.filter(item =>
+    (!source || item.source === source) &&
+    (!status || item.status === status) &&
+    (!search || [item.name, item.title, item.status, item.body, item.remediation]
+      .some(value => value?.toLowerCase().includes(search)))
+  );
+}

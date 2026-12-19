@@ -20,3 +20,18 @@ body {
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background: #990000;
 }
+
+@layer components {
+  .workspace-tab {
+    @apply flex items-center gap-2 h-16 border-b-2 border-transparent text-zinc-400 hover:text-white;
+  }
+  .workspace-tab[aria-pressed=true] {
+    @apply border-red-400 text-white;
+  }
+  .report-control {
+    @apply min-w-0 max-w-full rounded-lg bg-zinc-900 border border-white/15 px-3 py-2 text-sm text-zinc-200;
+  }
+  .report-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-red-400 px-4 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-red-300 disabled:opacity-60;
+  }
+}
