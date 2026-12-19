@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readReport } from '../src/reports.js';
+import { readReport, filterEntries } from '../src/reports.js';
 
 const json = data => readReport(new File([JSON.stringify(data)], 'report.json'));
 
@@ -35,4 +35,16 @@ test('rejects invalid input and checks size before reading', async () => {
   await assert.rejects(json({ findings: [null] }), /missing its title/);
   await assert.rejects(readReport(new File(['{'], 'report.json')), /invalid JSON/);
   await assert.rejects(readReport({ size: 5242881 }), /5 MiB/);
+});
+
+test('dashboard combines source, status and text filters', () => {
+  const high = { status: 'HIGH', name: 'report.json', remediation: 'Upgrade' };
+  const entries = [
+    { ...high, source: '1' },
+    { ...high, source: '2' },
+    { ...high, source: '2', status: 'LOW' },
+  ];
+  assert.deepEqual(filterEntries(entries, { source: '2', status: 'HIGH', query: ' UPGRADE ' }), [entries[1]]);
+  assert.equal(filterEntries(entries, { query: 'report.json' }).length, 3);
+  assert.deepEqual(filterEntries(entries, { query: 'unknown' }), []);
 });

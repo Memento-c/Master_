@@ -1,8 +1,36 @@
 import ReportViewer from './ReportViewer';
 import React, { useState, useEffect, useRef } from 'react';
-import { Terminal, ShieldAlert, Send, ShieldCheck, Flame, Cpu, Eye, Activity } from 'lucide-react';
+import { Terminal, ShieldAlert, Send, Flame, Eye, LayoutDashboard } from 'lucide-react';
 
 function App() {
+  const [consoleOpen, setConsoleOpen] = useState(false);
+  const [visited, setVisited] = useState(false);
+
+  return (
+    <div className="min-h-screen bg-[#0c0d10] font-sans text-zinc-100">
+      <header className="border-b border-white/10 bg-[#111216]">
+        <div className="mx-auto flex max-w-7xl items-center gap-5 sm:gap-12 px-4 sm:px-8">
+          <div className="flex items-center gap-2 font-bold tracking-tight text-lg">
+            <Flame className="text-red-400" fill="currentColor" size={20} />Master_
+          </div>
+          <nav aria-label="Workspace" className="flex gap-4 sm:gap-7 text-sm">
+            <button className="workspace-tab" aria-pressed={!consoleOpen} onClick={() => setConsoleOpen(false)}>
+              <LayoutDashboard size={16} /> Dashboard
+            </button>
+            <button className="workspace-tab" aria-pressed={consoleOpen}
+              onClick={() => { setVisited(true); setConsoleOpen(true); }}>
+              <Terminal size={16} /> Console
+            </button>
+          </nav>
+        </div>
+      </header>
+      <main hidden={consoleOpen}><ReportViewer /></main>
+      {visited && <div hidden={!consoleOpen}><Console /></div>}
+    </div>
+  );
+}
+
+function Console() {
   const [messages, setMessages] = useState([
     { role: 'agent', content: "Core framework online. Standing by for operations." }
   ]);
@@ -50,25 +78,7 @@ function App() {
   };
 
   return (
-    <div className="h-screen w-screen bg-[#050505] text-red-500 font-mono flex flex-col overflow-hidden select-none">
-      <header className="border-b border-red-950 bg-[#0a0202] px-6 py-3 flex flex-wrap gap-2 items-center justify-between shadow-2xl z-10">
-        <div className="flex items-center gap-3">
-          <Flame className="w-5 h-5 text-red-600 animate-pulse" />
-          <h1 className="text-sm font-black tracking-[0.3em] text-red-600 uppercase">
-            Threat Orchestration & Execution Hub
-          </h1>
-        </div>
-        <div className="flex flex-wrap items-center gap-4 text-[10px] tracking-wider font-bold">
-          <ReportViewer />
-          <span className="flex items-center gap-1.5 text-emerald-500 bg-emerald-950/20 px-2 py-1 rounded border border-emerald-900/40">
-            <Cpu className="w-3.5 h-3.5" /> CLAUDE CORE ONLINE
-          </span>
-          <span className="flex items-center gap-1.5 text-red-500 bg-red-950/20 px-2 py-1 rounded border border-red-900/40">
-            <Activity className="w-3.5 h-3.5 animate-spin" /> ASYNC BROKER ACTIVE
-          </span>
-        </div>
-      </header>
-
+    <div className="h-[calc(100dvh-64px)] w-full bg-[#050505] text-red-500 font-mono flex flex-col overflow-hidden select-none">
       <div className="flex-1 flex overflow-hidden">
         <section className="w-1/2 border-r border-red-950/60 flex flex-col bg-[#070202]">
           <div className="bg-[#0b0303] px-4 py-2 border-b border-red-950/40 text-[10px] text-red-700 tracking-widest uppercase flex items-center gap-2">
