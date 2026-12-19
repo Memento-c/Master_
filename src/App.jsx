@@ -1,3 +1,4 @@
+import ReportViewer from './ReportViewer';
 import React, { useState, useEffect, useRef } from 'react';
 import { Terminal, ShieldAlert, Send, ShieldCheck, Flame, Cpu, Eye, Activity } from 'lucide-react';
 
@@ -50,14 +51,15 @@ function App() {
 
   return (
     <div className="h-screen w-screen bg-[#050505] text-red-500 font-mono flex flex-col overflow-hidden select-none">
-      <header className="border-b border-red-950 bg-[#0a0202] px-6 py-3 flex items-center justify-between shadow-2xl z-10">
+      <header className="border-b border-red-950 bg-[#0a0202] px-6 py-3 flex flex-wrap gap-2 items-center justify-between shadow-2xl z-10">
         <div className="flex items-center gap-3">
           <Flame className="w-5 h-5 text-red-600 animate-pulse" />
           <h1 className="text-sm font-black tracking-[0.3em] text-red-600 uppercase">
             Threat Orchestration & Execution Hub
           </h1>
         </div>
-        <div className="flex items-center gap-4 text-[10px] tracking-wider font-bold">
+        <div className="flex flex-wrap items-center gap-4 text-[10px] tracking-wider font-bold">
+          <ReportViewer />
           <span className="flex items-center gap-1.5 text-emerald-500 bg-emerald-950/20 px-2 py-1 rounded border border-emerald-900/40">
             <Cpu className="w-3.5 h-3.5" /> CLAUDE CORE ONLINE
           </span>
